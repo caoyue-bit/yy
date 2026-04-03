@@ -16,12 +16,14 @@ let explainedGray = false;
 const slotsEl = document.getElementById("guess-slots");
 const paletteEl = document.getElementById("palette");
 const historyEl = document.getElementById("history");
+const historyEmpty = document.getElementById("history-empty");
 const messageEl = document.getElementById("message");
 const btnClear = document.getElementById("btn-clear");
 const btnGo = document.getElementById("btn-go");
 const btnRestart = document.getElementById("btn-restart");
 const toggleDup = document.getElementById("toggle-duplicates");
 const switchText = document.getElementById("switch-text");
+const roundBadge = document.getElementById("round-badge");
 const modal = document.getElementById("victory-modal");
 const modalSummary = document.getElementById("modal-summary");
 const modalAnalysis = document.getElementById("modal-analysis");
@@ -144,10 +146,26 @@ function checkGuess(guess, solution) {
 }
 
 /**
+ * 更新轮次角标
+ */
+function updateRoundBadge() {
+  if (!roundBadge) return;
+  roundBadge.textContent = `第 ${round} 轮`;
+  roundBadge.classList.remove("bump");
+  // 强制重排以触发动画
+  void roundBadge.offsetWidth;
+  roundBadge.classList.add("bump");
+}
+
+/**
  * 渲染历史记录区域
  */
 function renderHistory() {
   historyEl.innerHTML = "";
+  // 控制空状态提示
+  if (historyEmpty) {
+    historyEmpty.classList.toggle("hidden", history.length > 0);
+  }
   history.forEach((rec, i) => {
     const row = document.createElement("div");
     row.className = "record";
@@ -311,6 +329,7 @@ function submitGuess() {
     messageEl.textContent = `已提交第 ${round - 1} 轮，继续推理吧！`;
     currentGuess = new Array(4).fill(null);
     selectedIndex = null;
+    updateRoundBadge();
     renderSlots();
   }
 }
@@ -347,6 +366,7 @@ function restartGame() {
   explainedGray = false;
   closeModal();
   messageEl.textContent = "";
+  updateRoundBadge();
   renderSlots();
   renderHistory();
   setPaletteEnabled(true);
@@ -372,6 +392,7 @@ function closeModal() {
  */
 function init() {
   // 渲染 4 个空槽位
+  updateRoundBadge();
   renderSlots();
   // 绑定颜色选择
   paletteEl.addEventListener("click", (e) => {

@@ -4,82 +4,112 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>糖果密码｜逻辑推理小游戏</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="bg-decor">
+    <!-- 背景装饰层 -->
+    <div class="bg-decor" aria-hidden="true">
       <span class="blob b1"></span>
       <span class="blob b2"></span>
       <span class="blob b3"></span>
+      <span class="blob b4"></span>
       <span class="bubble s1"></span>
       <span class="bubble s2"></span>
       <span class="bubble s3"></span>
+      <span class="bubble s4"></span>
+      <span class="bubble s5"></span>
+      <span class="sparkle sp1">✦</span>
+      <span class="sparkle sp2">✦</span>
+      <span class="sparkle sp3">✧</span>
+      <span class="sparkle sp4">✦</span>
     </div>
+
     <main class="container candy-theme">
+      <!-- 标题栏 -->
       <header class="header">
+        <div class="header-icon">🍬</div>
         <h1>糖果密码</h1>
         <p class="subtitle">猜出 4 颗隐藏糖果的颜色与顺序</p>
+        <div id="round-badge" class="round-badge">第 1 轮</div>
       </header>
 
+      <!-- 当前猜测面板 -->
       <section class="panel glass">
-        <h2 class="panel-title">当前猜测</h2>
-        <div class="panel-top">
-          <div class="dups-setting" role="group" aria-label="重复颜色设置">
-            <span class="label">重复颜色</span>
-            <button id="toggle-duplicates" class="switch" aria-pressed="false" aria-label="重复颜色开关"></button>
-            <span id="switch-text" class="switch-text" aria-hidden="true">否</span>
+        <div class="panel-header">
+          <h2 class="panel-title">🎯 当前猜测</h2>
+          <div class="panel-top-controls">
+            <div class="dups-setting" role="group" aria-label="重复颜色设置">
+              <span class="label">重复色</span>
+              <button id="toggle-duplicates" class="switch" aria-pressed="false" aria-label="重复颜色开关"></button>
+              <span id="switch-text" class="switch-text" aria-hidden="true">否</span>
+            </div>
+            <button id="btn-restart" class="btn ghost small" aria-label="重新开始游戏">↺ 重开</button>
           </div>
-          <button id="btn-restart" class="btn ghost small" aria-label="重新开始游戏">重新开始</button>
         </div>
         <div class="guess-row">
-          <button id="btn-clear" class="icon-btn" disabled aria-label="清除当前槽位" title="清除当前槽位">✕</button>
+          <button id="btn-clear" class="icon-btn" disabled aria-label="清除当前槽位" title="清除当前槽位">
+            <span class="icon-btn-inner">✕</span>
+          </button>
           <div id="guess-slots" class="slots" aria-label="当前猜测槽位" role="group">
             <!-- 4 个槽位由脚本渲染 -->
           </div>
-          <button id="btn-go" class="btn primary go-btn" disabled aria-label="提交本轮猜测">go！</button>
+          <button id="btn-go" class="btn primary go-btn" disabled aria-label="提交本轮猜测">
+            <span class="go-text">GO!</span>
+          </button>
         </div>
         <p id="message" class="message" aria-live="polite"></p>
       </section>
 
+      <!-- 颜色选择面板 -->
       <section class="panel glass">
-        <h2 class="panel-title">选择糖果颜色</h2>
+        <h2 class="panel-title">🎨 选择糖果颜色</h2>
         <div id="palette" class="palette" role="group" aria-label="颜色选择区">
-          <!-- 6 种颜色按钮 -->
-          <button class="candy-btn candy red" data-color="red" aria-label="红色"></button>
-          <button class="candy-btn candy blue" data-color="blue" aria-label="蓝色"></button>
-          <button class="candy-btn candy yellow" data-color="yellow" aria-label="黄色"></button>
-          <button class="candy-btn candy purple" data-color="purple" aria-label="紫色"></button>
-          <button class="candy-btn candy pink" data-color="pink" aria-label="粉色"></button>
-          <button class="candy-btn candy orange" data-color="orange" aria-label="橙色"></button>
+          <button class="candy-btn candy red"    data-color="red"    aria-label="红色糖果"></button>
+          <button class="candy-btn candy blue"   data-color="blue"   aria-label="蓝色糖果"></button>
+          <button class="candy-btn candy yellow" data-color="yellow" aria-label="黄色糖果"></button>
+          <button class="candy-btn candy purple" data-color="purple" aria-label="紫色糖果"></button>
+          <button class="candy-btn candy pink"   data-color="pink"   aria-label="粉色糖果"></button>
+          <button class="candy-btn candy orange" data-color="orange" aria-label="橙色糖果"></button>
         </div>
       </section>
 
-      <section class="panel glass">
-        <h2 class="panel-title">历史记录</h2>
+      <!-- 历史记录面板 -->
+      <section class="panel glass" id="history-panel">
+        <h2 class="panel-title">📜 历史记录</h2>
         <div id="history" class="history" aria-live="polite">
-          <!-- 每轮猜测记录由脚本渲染 -->
+          <!-- 每轮记录由脚本渲染 -->
+        </div>
+        <div class="history-empty" id="history-empty">
+          <span class="history-empty-icon">🍭</span>
+          <span>还没有猜测记录</span>
         </div>
       </section>
-
-      <!-- 游戏分析从一级页面移除，改由二级界面展示 -->
     </main>
 
+    <!-- 分析按钮 -->
+    <div class="actions" style="justify-content:center;">
+      <button id="btn-analysis" class="btn secondary small hidden" aria-label="查看本局分析">✨ 查看本局分析</button>
+    </div>
+
+    <!-- 胜利弹窗 -->
     <div id="victory-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-backdrop"></div>
       <div class="modal-content">
         <div class="confetti" aria-hidden="true"></div>
-        <h3 id="modal-title" class="modal-title">恭喜你破解了糖果密码！</h3>
+        <div class="modal-emoji">🎉</div>
+        <h3 id="modal-title" class="modal-title">恭喜破解糖果密码！</h3>
         <div id="modal-summary" class="modal-summary"></div>
         <div id="modal-analysis" class="modal-analysis"></div>
         <div class="modal-actions">
-          <button id="modal-restart" class="btn primary">再来一局</button>
+          <button id="modal-restart" class="btn primary">🍬 再来一局</button>
           <button id="modal-close" class="btn">返回</button>
         </div>
       </div>
     </div>
-    <div class="actions" style="justify-content:center;">
-      <button id="btn-analysis" class="btn secondary small hidden" aria-label="查看本局分析">查看本局分析</button>
-    </div>
 
     <script src="script.js"></script>
   </body>
-  </html>
+</html>
